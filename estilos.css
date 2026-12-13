@@ -1,0 +1,196 @@
+/* Variables de color y estilos base */
+:root {
+  --primario: #0284c7;
+  --primario-oscuro: #0369a1;
+  --fondo: #f1f5f9;
+  --tarjeta: #ffffff;
+  --texto: #1e293b;
+  --texto-suave: #64748b;
+  --borde: #cbd5e1;
+  --exito: #15803d;
+  --peligro: #dc2626;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: var(--fondo);
+  color: var(--texto);
+  line-height: 1.5;
+}
+
+/* Contenedor general */
+.contenedor {
+  max-width: 1100px;
+  margin: 0 auto;
+  
+  padding: 1.25rem;
+}
+
+/* Encabezado */
+.encabezado {
+  background: linear-gradient(135deg, var(--primario), var(--primario-oscuro));
+  color: #ffffff;
+  padding: 1.5rem 0;
+  margin-bottom: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.encabezado h1 {
+  font-size: 1.8rem;
+  margin-bottom: 0.25rem;
+}
+
+/* Paneles / Tarjetas */
+.panel {
+  background-color: var(--tarjeta);
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  border: 1px solid #e2e8f0;
+}
+
+.panel h2 {
+  font-size: 1.25rem;
+  margin-bottom: 0.35rem;
+  color: var(--primario-oscuro);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.secundario {
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+/* Lista del equipo de salud */
+.equipo {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+
+.equipo li {
+  background-color: #f8fafc;
+  border: 1px solid var(--borde);
+  border-left: 4px solid var(--primario);
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  font-size: 0.92rem;
+}
+
+/* Diseño de dos columnas para formulario y citas */
+.columnas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+/* Formulario */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  background-color: #fff;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--primario);
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+}
+
+.fechas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+button {
+  background-color: var(--primario);
+  color: #ffffff;
+  font-weight: 600;
+  padding: 0.75rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  margin-top: 0.5rem;
+  transition: background-color 0.2s;
+}
+
+button:hover {
+  background-color: var(--primario-oscuro);
+}
+
+#mensaje {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--exito);
+  min-height: 1.2rem;
+}
+
+/* Contador y lista de citas */
+.contador {
+  background-color: var(--primario);
+  color: #fff;
+  font-size: 0.85rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+}
+
+#citas {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Estilo para cada tarjeta de cita que genere tu JS */
+#citas > div,
+#citas article {
+  background-color: #f8fafc;
+  border: 1px solid var(--borde);
+  padding: 0.9rem;
+  border-radius: 8px;
+}
+
+/* Pie de página */
+footer {
+  text-align: center;
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+  padding-bottom: 2rem;
+}
+
+/* Adaptación a celulares */
+@media (max-width: 768px) {
+  .columnas,
+  .fechas {
+    grid-template-columns: 1fr;
+  }
+}

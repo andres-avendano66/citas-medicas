@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clínica | Agenda médica</title>
+    <!-- CSS: controla la apariencia de la aplicación. -->
+    <link rel="stylesheet" href="estilos.css">
+    <!-- defer permite que el HTML se cargue antes de ejecutar JavaScript. -->
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header class="encabezado">
+        <div class="contenedor">
+            <h1>Agenda médica</h1>
+            <p>Personas, equipo de salud y citas en una sola aplicación.</p>
+        </div>
+    </header>
+    <main class="contenedor">
+        <section class="panel">
+            <h2>Equipo de salud</h2>
+            <p class="secundario">Conoce al personal disponible para atender las citas.</p>
+            <!-- JavaScript mostrará objetos Doctor y Enfermera aquí. -->
+            <ul id="equipo" class="equipo"></ul>
+        </section>
+        <div class="columnas">
+            <section class="panel">
+                <h2>Agendar cita</h2>
+                <p class="secundario">Completa los datos del paciente y de la atención.</p>
+                <form id="formulario">
+                    <label for="nombre">Nombre del paciente</label>
+                    <input id="nombre" required placeholder="Ej. María López" maxlength="80">
+                    <label for="documento">Documento (ficticio)</label>
+                    <input id="documento" required placeholder="Ej. P001" maxlength="30">
+                    <label for="doctor">Doctor</label>
+                    <select id="doctor" required></select>
+                    <label for="enfermera">Enfermera</label>
+                    <select id="enfermera" required></select>
+                    <div class="fechas">
+                        <div><label for="fecha">Fecha</label><input id="fecha" type="date" required></div>
+                        <div><label for="hora">Hora</label><input id="hora" type="time" required></div>
+                    </div>
+                    <button type="submit">Agendar cita</button>
+                    <p id="mensaje" role="status" aria-live="polite"></p>
+                </form>
+            </section>
+            <section class="panel">
+                <h2>Citas registradas <span id="contador" class="contador">0</span></h2>
+                <p class="secundario">Consulta o cancela las citas de la sesión.</p>
+                <div id="citas"></div>
+            </section>
+        </div>
+    </main>
+    <footer class="contenedor">Proyecto educativo · Usa datos ficticios. No almacena datos al cerrar o recargar.</footer>
+</body>
+</html>
